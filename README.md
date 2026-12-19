@@ -32,3 +32,7 @@ Une introduction CRT apparaît sur `/` et `/en` une fois par session. Le paramè
 Un clic déclenche un crépitement synthétisé et une transition hyperdrive de 1,3 seconde. Le bouton « Skip » ou la touche Échap permettent d'entrer directement. Avec `prefers-reduced-motion`, l'entrée est immédiate et sans son.
 
 Validation : `npm run check` a réussi. La vérification visuelle et audio dans le navigateur n'a pas été effectuée, le téléchargement de Chromium étant indisponible.
+
+## Sauvegarde et migration
+
+Voir [le guide de restauration](docs/RESTORATION.md) pour reconstruire le site sur un autre hébergeur, vérifier les ressources et préparer une sauvegarde indépendante avec `bash scripts/backup.sh`. Aucun déploiement n’est nécessaire pour effectuer cette sauvegarde.
