@@ -109,7 +109,7 @@ html[data-theme="dark"] .tool-apple img { filter: invert(1); }
 .project-card img { display: block; width: 100%; aspect-ratio: 1.4; object-fit: cover; border-radius: 18px; }
 .project-card.is-wide { grid-column: 1 / -1; }
 .project-card.is-wide img { aspect-ratio: 2.05; }
-.project-card > span { display: grid; grid-template-columns: 1fr auto; gap: 20px; align-items: baseline; padding: 18px 10px 6px; }
+.project-card > span, .lens-project summary > span { display: grid; grid-template-columns: 1fr auto; gap: 20px; align-items: baseline; padding: 18px 10px 6px; }
 .project-card strong { font-size: clamp(18px, 2vw, 27px); letter-spacing: -.03em; }
 .project-card small { color: var(--muted); font-size: 14px; text-align: right; }
 
@@ -181,7 +181,7 @@ html[data-theme="dark"] .tool-apple img { filter: invert(1); }
   .experience-list h2 { font-size: 19px; }.expertise-ticker { margin-top: 65px; }
   .portfolio-layout > h1 { margin-top: 20px; }
   .project-gallery { grid-template-columns: 1fr; gap: 12px; }.project-card.is-wide { grid-column: auto; }.project-card.is-wide img, .project-card img { aspect-ratio: 1.25; }
-  .project-card > span { grid-template-columns: 1fr; gap: 8px; }.project-card small { text-align: left; }
+  .project-card > span, .lens-project summary > span { grid-template-columns: 1fr; gap: 8px; }.project-card small { text-align: left; }
   .contact-layout > h1 { font-size: clamp(40px, 12vw, 64px); }
   .form-columns { grid-template-columns: 1fr; }.contact-form { padding: 24px 18px; }
   .social-footer { min-height: 110px; gap: 8px; }.social-footer a { width: 48px; height: 48px; }
@@ -335,3 +335,12 @@ html[data-theme="dark"] .tool-apple img { filter: invert(1); }
 @media (max-width: 700px) {
   .about-card .bento-copy strong { font-size: 27px; line-height: .94; }
 }
+
+.lens-project { align-self: start; }
+.lens-project summary { cursor: pointer; list-style: none; }
+.lens-project summary::-webkit-details-marker { display: none; }
+.lens-art { width: 100%; display: block; border-radius: 18px; }
+.lens-project strong::after { content: " +"; color: var(--muted); }
+.lens-project[open] strong::after { content: " −"; }
+.lens-copy { padding: 18px 10px 6px; line-height: 1.55; }
+.lens-copy p { margin: 8px 0 0; }
