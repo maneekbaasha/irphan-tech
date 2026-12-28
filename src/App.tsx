@@ -1,5 +1,6 @@
 import { FormEvent, ReactNode, useEffect, useState } from "react";
 import { siHackthebox, siKalilinux, siTryhackme } from "simple-icons";
+import LensProjects from "./LensProjects";
 import ThemeToggle from "./ThemeToggle";
 import LanguageSwitch from "./LanguageSwitch";
 
@@ -95,7 +96,7 @@ function HomePage() {
     <h1 id="home-title">Irphanoullah</h1>
     <div className="bento-grid">
       <a className="bento-card about-card" href="/about/"><span className="bento-copy"><strong>À propos de moi</strong><small>Du support utilisateur à la cybersécurité.</small></span><Arrow /></a>
-      <a className="bento-card projects-card" href="/portfolio/"><span className="bento-copy"><strong>Projets</strong><small>Labs, audits et systèmes documentés comme preuves de méthode.</small><em>05 réalisations</em></span><Arrow /></a>
+      <a className="bento-card projects-card" href="/portfolio/"><span className="bento-copy"><strong>Projets</strong><small>Applications, labs et audits en support IT et cybersécurité.</small><em>07 réalisations</em></span><Arrow /></a>
       <a className="bento-card contact-card" href="/contact/"><span className="bento-copy"><strong>Contact</strong><small>Un poste, une mission ou un problème à résoudre&nbsp;?</small><em>Disponible en Île-de-France</em></span><Arrow /></a>
       <figure className="portrait-card"><img src="/irphan-home-portrait.webp" alt="Portrait de profil d’Irphanoullah Mohamed Mustapha" width="1024" height="1280" /></figure>
       <div className="right-stack">
@@ -274,7 +275,7 @@ const projects = [
 function PortfolioPage() {
   return <PageShell page="portfolio"><section className="portfolio-layout">
     <h1>Des projets conçus comme des preuves : contexte, environnement, décisions et résultat.</h1>
-    <div className="project-gallery">{projects.map(project => <a className={project.wide ? "project-card is-wide" : "project-card"} key={project.title} href={project.href} target={project.href.startsWith("http") ? "_blank" : undefined} rel={project.href.startsWith("http") ? "noreferrer" : undefined}><img src={project.image} alt="" width="1200" height="800" loading="lazy" /><span><strong>{project.title}</strong><small>{project.tag}</small></span></a>)}</div>
+    <div className="project-gallery"><LensProjects lang="fr" />{projects.map(project => <a className={project.wide ? "project-card is-wide" : "project-card"} key={project.title} href={project.href} target={project.href.startsWith("http") ? "_blank" : undefined} rel={project.href.startsWith("http") ? "noreferrer" : undefined}><img src={project.image} alt="" width="1200" height="800" loading="lazy" /><span><strong>{project.title}</strong><small>{project.tag}</small></span></a>)}</div>
   </section></PageShell>;
 }
 
