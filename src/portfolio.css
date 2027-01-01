@@ -336,11 +336,22 @@ html[data-theme="dark"] .tool-apple img { filter: invert(1); }
   .about-card .bento-copy strong { font-size: 27px; line-height: .94; }
 }
 
-.lens-project { align-self: start; }
+.lens-project { align-self: start; min-width: 0; }
+.suplens-demo {
+  display: block;
+  width: 100%;
+  aspect-ratio: 1.4;
+  object-fit: contain;
+  border-radius: 18px;
+  background: #101113;
+}
+@media (max-width: 700px) {
+  .suplens-demo { aspect-ratio: 16 / 9; }
+}
 .lens-project summary { cursor: pointer; list-style: none; }
 .lens-project summary::-webkit-details-marker { display: none; }
 .lens-art { width: 100%; display: block; border-radius: 18px; }
 .lens-project strong::after { content: " +"; color: var(--muted); }
-.lens-project[open] strong::after { content: " −"; }
+.lens-project details[open] strong::after { content: " −"; }
 .lens-copy { padding: 18px 10px 6px; line-height: 1.55; }
 .lens-copy p { margin: 8px 0 0; }
