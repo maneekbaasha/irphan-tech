@@ -9,13 +9,13 @@ const copy = {
   ]
 };
 
-function LensArt({ soc }: { soc: boolean }) {
-  const accent = soc ? "#76dcff" : "#c2aaff";
-  const id = soc ? "blue-glow" : "sup-glow";
+function BlueLensArt() {
+  const accent = "#76dcff";
+  const id = "blue-glow";
   return <svg className="lens-art" viewBox="0 0 560 400" aria-hidden="true">
     <defs>
       <radialGradient id={id} cy="35%" r="70%">
-        <stop stopColor={soc ? "#175678" : "#553d89"} />
+        <stop stopColor="#175678" />
         <stop offset="1" stopColor="#0b101c" />
       </radialGradient>
     </defs>
@@ -24,14 +24,9 @@ function LensArt({ soc }: { soc: boolean }) {
       {[86,110,136,166,200,238,280].map(r =>
         <circle key={r} cx="280" cy="200" r={r} opacity={45/r} />)}
       <g strokeWidth="6" strokeLinecap="round" strokeLinejoin="round">
-        {soc ? <>
           <path d="M280 144l46 18v34q0 37-46 62-46-25-46-62v-34Z" />
           <path stroke="white" d="M259 199l15 15 28-31" />
-        </> : <>
-          <rect x="218" y="156" width="124" height="82" rx="10" />
-          <path d="M256 252h48" />
-          <path stroke="white" d="M234 198h22l12-24 19 46 12-22h27" />
-        </>}
+
       </g>
     </g>
     <g fill={accent}>
@@ -44,12 +39,21 @@ function LensArt({ soc }: { soc: boolean }) {
 export default function LensProjects({ lang }: { lang: keyof typeof copy }) {
   return <>{copy[lang].map(([tag, question, description], index) => {
     const title = index === 0 ? "SupLens" : "BlueLens";
-    return <details className="project-card lens-project" key={title}>
-      <summary>
-        <LensArt soc={index === 1} />
-        <span><strong>{title}</strong><small>{tag}</small></span>
-      </summary>
-      <div className="lens-copy"><b>{question}</b><p>{description}</p></div>
-    </details>;
+    const demo = lang === "fr" ? "Démonstration de SupLens" : "SupLens demo in French";
+    return <article className="project-card lens-project" key={title}>
+      {index === 0 && (
+        <video className="suplens-demo" controls playsInline preload="none"
+          poster="/labs/suplens.webp" src="/labs/suplens.mp4" aria-label={demo}>
+          <a href="/labs/suplens.mp4">{demo}</a>
+        </video>
+      )}
+      <details>
+        <summary>
+          {index === 1 && <BlueLensArt />}
+          <span><strong>{title}</strong><small>{tag}</small></span>
+        </summary>
+        <div className="lens-copy"><b>{question}</b><p>{description}</p></div>
+      </details>
+    </article>;
   })}</>;
 }
